@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechBlueprint — Complete Interactive Machine Learning Models &amp; Selection Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root[data-theme="light"] {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-fg: #0f172a;
+      --success: #047857;
+      --warning: #be123c;
+      --link: #1d4ed8;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #334155;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --secondary: #1e293b;
+      --secondary-fg: #e2e8f0;
+      --success: #34d399;
+      --warning: #fb7185;
+      --link: #60a5fa;
+      --code-bg: #020617;
+      --code-fg: #e2e8f0;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+  </style>
+</head>
+<body class="antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Header -->
+    <header style="background:var(--card);border-color:var(--border);" class="border rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 shadow-sm">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-wider" style="color:var(--muted);">
+          <span style="background:var(--secondary);color:var(--secondary-fg);" class="px-2.5 py-0.5 rounded font-semibold">TechBlueprint Interactive Guide</span>
+          <a href="https://github.com/techblueprint-lab/ml-blueprints" target="_blank" style="color:var(--link);" class="hover:underline">@techblueprint-lab ↗</a>
+        </div>
+        <h1 class="text-2xl font-bold tracking-tight">Complete Guide to Machine Learning Models &amp; Selection</h1>
+        <p class="text-sm" style="color:var(--muted);">
+          15 core ML algorithms explained simply — how each works, hyperparameters, when &amp; where to use it, and how to benchmark multiple models fairly.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button onclick="setTab('explorer')" id="tab-explorer" class="px-3.5 py-2 rounded-lg font-medium border cursor-pointer">Model Explorer (15)</button>
+        <button onclick="setTab('wizard')" id="tab-wizard" class="px-3.5 py-2 rounded-lg font-medium border cursor-pointer">Which Model?</button>
+        <button onclick="setTab('framework')" id="tab-framework" class="px-3.5 py-2 rounded-lg font-medium border cursor-pointer">Selection &amp; Arena</button>
+        <button onclick="setTab('matrix')" id="tab-matrix" class="px-3.5 py-2 rounded-lg font-medium border cursor-pointer">Matrix</button>
+        <button onclick="setTab('visual')" id="tab-visual" class="px-3.5 py-2 rounded-lg font-medium border cursor-pointer">Visual Lab</button>
+        <button onclick="toggleTheme()" id="theme-btn" style="background:var(--secondary);color:var(--secondary-fg);border-color:var(--border);" class="px-3 py-2 rounded-lg font-medium border cursor-pointer">Dark Mode</button>
+      </div>
+    </header>
+
+    <!-- TAB 1: MODEL EXPLORER -->
+    <section id="view-explorer" class="space-y-4">
+      <div style="background:var(--card);border-color:var(--border);" class="border rounded-2xl p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div class="flex flex-wrap gap-1.5" id="cat-filters">
+          <button onclick="filterCat('All')" data-cat="All" class="cat-btn px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer">All (15)</button>
+          <button onclick="filterCat('Regression')" data-cat="Regression" class="cat-btn px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer">Regression</button>
+          <button onclick="filterCat('Classification')" data-cat="Classification" class="cat-btn px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer">Classification</button>
+          <button onclick="filterCat('Ensemble')" data-cat="Ensemble" class="cat-btn px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer">Tree Ensembles</button>
+          <button onclick="filterCat('Unsupervised')" data-cat="Unsupervised" class="cat-btn px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer">Unsupervised</button>
+          <button onclick="filterCat('NLP')" data-cat="NLP" class="cat-btn px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer">NLP</button>
+          <button onclick="filterCat('Neural')" data-cat="Neural" class="cat-btn px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer">Neural / Dim</button>
+        </div>
+        <input id="search-box" type="text" oninput="renderModels()" placeholder="Search model, use case, or keyword..."
+          style="background:var(--bg);border-color:var(--border);color:var(--fg);"
+          class="px-3 py-1.5 rounded-lg text-xs border min-w-[230px]" />
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div id="model-list" class="lg:col-span-4 space-y-2 max-h-[760px] overflow-y-auto pr-1"></div>
+        <div id="model-detail" style="background:var(--card);border-color:var(--border);" class="lg:col-span-8 border rounded-2xl p-5 space-y-5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: WHICH MODEL WIZARD -->
+    <section id="view-wizard" class="hidden space-y-4">
+      <div style="background:var(--card);border-color:var(--border);" class="border rounded-2xl p-5 space-y-5">
+        <div>
+          <h2 class="text-lg font-bold">Interactive Model Selector Wizard</h2>
+          <p class="text-xs" style="color:var(--muted);">Pick your target, top priority, and data shape to get an exact recommendation with Python code.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="space-y-1.5">
+            <label class="text-xs font-semibold uppercase" style="color:var(--muted);">1. What are you predicting?</label>
+            <select id="wiz-task" onchange="runWizard()" style="background:var(--bg);border-color:var(--border);color:var(--fg);" class="w-full px-3 py-2 rounded-lg text-sm border">
+              <option value="number">A continuous number (Price, kWh, Cost)</option>
+              <option value="binary">Yes / No category (Fraud, Churn, Disease)</option>
+              <option value="multi">Multiple categories (Spam, Digits, Species)</option>
+              <option value="cluster">Group unlabeled customers / items</option>
+              <option value="anomaly">Spot rare outliers / hacks / defects</option>
+              <option value="recommend">Recommend similar movies / products</option>
+              <option value="reduce">Compress 100+ columns / visualize 2D</option>
+            </select>
+          </div>
+          <div class="space-y-1.5">
+            <label class="text-xs font-semibold uppercase" style="color:var(--muted);">2. Top Priority</label>
+            <select id="wiz-priority" onchange="runWizard()" style="background:var(--bg);border-color:var(--border);color:var(--fg);" class="w-full px-3 py-2 rounded-lg text-sm border">
+              <option value="accuracy">Highest accuracy on messy tabular data</option>
+              <option value="explain">Must explain decisions to humans / HR / doctors</option>
+              <option value="imbalanced">Rare positive class (&lt;20% positives)</option>
+              <option value="speed">Ultra-fast training on text / large features</option>
+            </select>
+          </div>
+          <div class="space-y-1.5">
+            <label class="text-xs font-semibold uppercase" style="color:var(--muted);">3. Data Shape</label>
+            <select id="wiz-data" onchange="runWizard()" style="background:var(--bg);border-color:var(--border);color:var(--fg);" class="w-full px-3 py-2 rounded-lg text-sm border">
+              <option value="tabular">Standard tabular CSV (1k–100k rows)</option>
+              <option value="nonlinear">Strong curves &amp; feature interactions</option>
+              <option value="text">Text / documents / tags</option>
+              <option value="highdim">Many correlated features (multicollinear)</option>
+              <option value="massive">Massive data / images / audio</option>
+            </select>
+          </div>
+        </div>
+        <div id="wiz-result" style="background:var(--bg);border-color:var(--border);" class="border rounded-xl p-5 space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SELECTION FRAMEWORK & BENCHMARK ARENA -->
+    <section id="view-framework" class="hidden space-y-4">
+      <div style="background:var(--card);border-color:var(--border);" class="border rounded-2xl p-5 space-y-5">
+        <div>
+          <h2 class="text-lg font-bold">How to Choose &amp; Benchmark Multiple Models on the Same Dataset</h2>
+          <p class="text-xs" style="color:var(--muted);">The leak-proof 4-step framework + real verified 5-fold CV results on 1,470 IBM HR records.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+          <div style="background:var(--bg);border-color:var(--border);" class="border rounded-xl p-3.5 space-y-1">
+            <div class="font-bold" style="color:var(--primary);">1. Profile 4 Axes</div>
+            <p style="color:var(--muted);">Target (y), Size (N, P), Quirks (imbalance, curves), Constraint (explain vs accuracy).</p>
+          </div>
+          <div style="background:var(--bg);border-color:var(--border);" class="border rounded-xl p-3.5 space-y-1">
+            <div class="font-bold" style="color:var(--success);">2. Filter Families</div>
+            <p style="color:var(--muted);">&lt;1k rows: Linear/Logistic. Tabular: RF/GB. Wide text: NB/Logistic (skip KNN!).</p>
+          </div>
+          <div style="background:var(--bg);border-color:var(--border);" class="border rounded-xl p-3.5 space-y-1">
+            <div class="font-bold" style="color:var(--link);">3. Pipeline Arena</div>
+            <p style="color:var(--muted);">Put Imputer + StandardScaler + OneHot inside <code>Pipeline</code> + <code>StratifiedKFold</code> (zero leakage).</p>
+          </div>
+          <div style="background:var(--bg);border-color:var(--border);" class="border rounded-xl p-3.5 space-y-1">
+            <div class="font-bold" style="color:var(--warning);">4. Error Analysis</div>
+            <p style="color:var(--muted);">Inspect confusion matrix &amp; residuals. Better features beat blind GridSearch!</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div style="background:var(--bg);border-color:var(--border);" class="border rounded-xl p-4 space-y-2 overflow-x-auto">
+            <h3 class="text-sm font-bold">Real 8-Model Arena (1,470 HR Employees, 5-Fold CV)</h3>
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b" style="border-color:var(--border);color:var(--muted);">
+                  <th class="py-1.5 pr-2">Model</th><th class="py-1.5 px-2">Acc</th><th class="py-1.5 px-2">Prec</th><th class="py-1.5 px-2">Recall</th><th class="py-1.5 pl-2">F1</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y" style="border-color:var(--border);">
+                <tr><td class="py-1.5 pr-2 font-semibold">Logistic Regression</td><td class="px-2">88.0%</td><td class="px-2">72.4%</td><td class="px-2">42.2%</td><td class="pl-2 font-bold" style="color:var(--primary);">53.2%</td></tr>
+                <tr><td class="py-1.5 pr-2 font-semibold">SVM (RBF Balanced)</td><td class="px-2">82.9%</td><td class="px-2">47.6%</td><td class="px-2">59.9%</td><td class="pl-2 font-bold">53.0%</td></tr>
+                <tr><td class="py-1.5 pr-2 font-semibold">Balanced Logistic</td><td class="px-2">75.2%</td><td class="px-2">36.3%</td><td class="px-2 font-bold" style="color:var(--success);">70.9%</td><td class="pl-2">48.0%</td></tr>
+                <tr><td class="py-1.5 pr-2">Random Forest</td><td class="px-2">85.9%</td><td class="px-2">61.5%</td><td class="px-2">38.8%</td><td class="pl-2">47.3%</td></tr>
+                <tr><td class="py-1.5 pr-2">Decision Tree (d=5)</td><td class="px-2">75.0%</td><td class="px-2">35.7%</td><td class="px-2">59.5%</td><td class="pl-2">43.8%</td></tr>
+                <tr><td class="py-1.5 pr-2">Gradient Boosting</td><td class="px-2">86.1%</td><td class="px-2">67.0%</td><td class="px-2">28.7%</td><td class="pl-2">39.9%</td></tr>
+                <tr><td class="py-1.5 pr-2">KNN (K=7)</td><td class="px-2">84.5%</td><td class="px-2">63.0%</td><td class="px-2" style="color:var(--warning);">8.4%</td><td class="pl-2">14.7%</td></tr>
+                <tr><td class="py-1.5 pr-2" style="color:var(--muted);">Dummy (Baseline)</td><td class="px-2">83.9%</td><td class="px-2">0.0%</td><td class="px-2" style="color:var(--warning);">0.0%</td><td class="pl-2">0.0%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="background:var(--bg);border-color:var(--border);" class="border rounded-xl p-4 space-y-3">
+            <h3 class="text-sm font-bold">Leak-Proof Benchmark Pattern + AutoML Tools</h3>
+            <pre style="background:var(--code-bg);color:var(--code-fg);" class="p-3 rounded-lg font-mono text-xs overflow-x-auto">preprocessor = ColumnTransformer([
+  ("num", Pipeline([("imp", SimpleImputer()), ("sc", StandardScaler())]), num_cols),
+  ("cat", OneHotEncoder(handle_unknown="ignore"), cat_cols),
+])
+for name, clf in models.items():
+  pipe = Pipeline([("prep", preprocessor), ("model", clf)])
+  res = cross_validate(pipe, X, y, cv=5, scoring=["f1", "recall"])</pre>
+            <div class="text-xs space-y-1" style="color:var(--muted);">
+              <p><strong>Rapid Screeners:</strong> <code>LazyPredict</code> (30 models in 3 lines), <code>PyCaret</code> (<code>compare_models()</code>), <code>FLAML</code> &amp; <code>AutoGluon</code>.</p>
+              <p><strong>Full Runnable Script:</strong> <a href="https://github.com/techblueprint-lab/ml-blueprints/blob/main/ml-models-guide/model_benchmark_framework.py" target="_blank" style="color:var(--link);" class="underline">model_benchmark_framework.py ↗</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: COMPARISON MATRIX -->
+    <section id="view-matrix" class="hidden">
+      <div style="background:var(--card);border-color:var(--border);" class="border rounded-2xl p-5 space-y-3 overflow-x-auto">
+        <div>
+          <h2 class="text-lg font-bold">15-Model Side-by-Side Comparison Matrix</h2>
+          <p class="text-xs" style="color:var(--muted);">Click any row to open that model's full tutorial.</p>
+        </div>
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b" style="border-color:var(--border);color:var(--muted);">
+              <th class="py-2.5 px-3">Model</th>
+              <th class="py-2.5 px-3">Category</th>
+              <th class="py-2.5 px-3">Explainability</th>
+              <th class="py-2.5 px-3">Needs Scaling?</th>
+              <th class="py-2.5 px-3">Non-Linear?</th>
+              <th class="py-2.5 px-3">Outlier Sensitivity</th>
+              <th class="py-2.5 px-3">Sweet Spot</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-body" class="divide-y" style="border-color:var(--border);"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 5: VISUAL INTUITION LAB -->
+    <section id="view-visual" class="hidden">
+      <div style="background:var(--card);border-color:var(--border);" class="border rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold">Visual Intuition Lab: How Models "See" Data</h2>
+            <p class="text-xs" style="color:var(--muted);">Switch algorithms or adjust K below to see how boundaries change.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setViz('linear')" id="viz-linear" class="viz-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer">Linear / Logistic</button>
+            <button onclick="setViz('tree')" id="viz-tree" class="viz-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer">Decision Tree</button>
+            <button onclick="setViz('knn')" id="viz-knn" class="viz-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer">KNN (Neighbors)</button>
+            <button onclick="setViz('kmeans')" id="viz-kmeans" class="viz-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer">K-Means</button>
+            <button onclick="setViz('dbscan')" id="viz-dbscan" class="viz-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer">DBSCAN</button>
+          </div>
+        </div>
+        <div id="knn-controls" class="hidden flex items-center gap-3 text-xs">
+          <label class="font-semibold">KNN Radius / Neighbors (K): <span id="k-val" class="font-mono">5</span></label>
+          <input id="k-slider" type="range" min="1" max="11" step="2" value="5" oninput="document.getElementById('k-val').textContent=this.value; drawViz();" />
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+          <div style="background:var(--bg);border-color:var(--border);" class="md:col-span-2 border rounded-xl p-3">
+            <canvas id="viz-canvas" width="640" height="340" class="w-full h-auto block rounded-lg"></canvas>
+          </div>
+          <div id="viz-caption" style="background:var(--bg);border-color:var(--border);" class="space-y-3 text-xs leading-relaxed border rounded-xl p-4"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const MODELS = [
+      {
+        id: "linear", name: "Linear Regression", category: "Regression", badge: "Supervised · Baseline",
+        tagline: "Fits the single best straight line (or hyperplane) through numeric data.",
+        howItWorks: "Finds a weight w_i for each input feature x_i and a bias b so y_hat = b + w1*x1 + ... + wn*xn minimizes Mean Squared Error (MSE) — the average squared vertical gap between predictions and real values.",
+        formula: "y_hat = b + w1*x1 + w2*x2 + ... + wn*xn",
+        params: "fit_intercept=True",
+        useCases: ["Medical insurance charges from age & BMI", "Delivery time from distance", "Sales revenue vs ad spend"],
+        whenToUse: ["Relationships are roughly linear", "You need instant training and clear per-unit dollar weights", "Fast baseline before trying complex models"],
+        whenNotToUse: ["Strong curves (like U-shaped HVAC energy vs temp)", "Heavy outliers that pull the line off-target", "Predicting categories (use Logistic Regression)"],
+        code: `from sklearn.linear_model import LinearRegression\nmodel = LinearRegression().fit(X_train, y_train)\npreds = model.predict(X_test)`,
+        repo: "Day 001 · Medical Cost Predictor",
+        repoUrl: "https://github.com/techblueprint-lab/ml-blueprints/tree/main/day-001-medical-cost-predictor",
+        matrix: { explain: "High", scale: "Optional", nonlinear: "No", outlier: "High", spot: "Linear numeric trends" }
+      },
+      {
+        id: "ridge", name: "Ridge & Lasso Regression", category: "Regression", badge: "Supervised · Regularized",
+        tagline: "Linear Regression with a penalty on large weights to stop overfitting.",
+        howItWorks: "Ridge (L2) shrinks all weights smoothly toward zero so correlated features share credit. Lasso (L1) forces weak feature weights to exact zero, performing automatic feature selection.",
+        formula: "Ridge: MSE + alpha * sum(w_i^2)  |  Lasso: MSE + alpha * sum(|w_i|)",
+        params: "alpha=1.0 (higher = stronger shrinkage)",
+        useCases: ["House prices where sqft, rooms & baths correlate", "Multi-factor financial models", "Wide datasets with noisy columns"],
+        whenToUse: ["Features are strongly correlated (multicollinearity)", "Many features relative to rows", "Lasso for automatic feature pruning"],
+        whenNotToUse: ["You skipped StandardScaler (penalty depends on scale!)", "Strong non-linear curves dominate"],
+        code: `from sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import Ridge\nmodel = make_pipeline(StandardScaler(), Ridge(alpha=1.0)).fit(X_train, y_train)`,
+        repo: "Day 017 · House Price Predictor",
+        repoUrl: "https://github.com/techblueprint-lab/ml-blueprints/tree/main/day-017-house-price-ridge-regression",
+        matrix: { explain: "High", scale: "Yes (Required)", nonlinear: "No", outlier: "Medium", spot: "Correlated numeric features" }
+      },
+      {
+        id: "logistic", name: "Logistic Regression", category: "Classification", badge: "Supervised · Probability",
+        tagline: "Squashes a linear score through a Sigmoid curve to output 0–100% probabilities.",
+        howItWorks: "Computes z = w·x + b, then applies Sigmoid 1/(1+e^-z) to output calibrated probabilities. class_weight='balanced' up-weights rare positives (fraud, quits) so they aren't ignored.",
+        formula: "P(y=1) = 1 / (1 + exp(-(w*x + b)))",
+        params: "C=1.0, class_weight='balanced', max_iter=1000",
+        useCases: ["Employee attrition / HR quit risk", "Heart disease & clinical screening", "Fraud baseline & credit risk"],
+        whenToUse: ["Binary classification needing calibrated probabilities", "Regulated industries requiring clear feature weights", "Imbalanced classes with class_weight='balanced'"],
+        whenNotToUse: ["Checkerboard or strongly curved boundaries", "Unscaled numeric features"],
+        code: `pipe = make_pipeline(StandardScaler(), LogisticRegression(class_weight="balanced"))\npipe.fit(X_train, y_train)`,
+        repo: "Day 027 · Employee Attrition",
+        repoUrl: "https://github.com/techblueprint-lab/ml-blueprints/tree/main/day-027-employee-attrition-logistic-regression",
+        matrix: { explain: "High", scale: "Yes (Recommended)", nonlinear: "No", outlier: "Medium", spot: "Explainable binary risk" }
+      },
+      {
+        id: "tree", name: "Decision Tree", category: "Classification", badge: "Supervised · Rule-Based",
+        tagline: "Learns a flowchart of if/else splits that maximize purity at each leaf.",
+        howItWorks: "Recursively picks the feature and threshold that best splits the data using Gini Impurity (or Entropy/MSE) until hitting max_depth or min_samples_leaf.",
+        formula: "Gini = 1 - sum(p_k^2)  (0 = pure leaf)",
+        params: "max_depth=4, min_samples_leaf=15",
+        useCases: ["Titanic passenger survival rules", "Auditable business policy flowcharts", "Quick non-linear prototyping"],
+        whenToUse: ["You need human-readable if/else rules", "Mixed numeric + categorical data without scaling", "Clear threshold rules"],
+        whenNotToUse: ["Deep unconstrained trees overfit badly", "When stability matters — use Random Forest"],
+        code: `from sklearn.tree import DecisionTreeClassifier\nmodel = DecisionTreeClassifier(max_depth=4, random_state=42).fit(X_train, y_train)`,
+        repo: "Day 013 · Titanic Survival Predictor",
+        repoUrl: "https://github.com/techblueprint-lab/ml-blueprints/tree/main/day-013-titanic-survival-predictor",
+        matrix: { explain: "Very High", scale: "No", nonlinear: "Yes", outlier: "Low", spot: "Human-readable rules" }
+      },
+      {
+        id: "rf", name: "Random Forest", category: "Ensemble", badge: "Ensemble · Bagging",
+        tagline: "Trains 100+ diverse Decision Trees on random slices and averages their votes.",
+        howItWorks: "Uses Bagging + random feature subsets at each split. Averaging hundreds of uncorrelated trees cancels out overfitting and captures non-linear interactions effortlessly.",
+        formula: "Prediction = MajorityVote / Mean(Tree_1 ... Tree_N)",
+        params: "n_estimators=200, max_depth, class_weight='balanced'",
+        useCases: ["Credit default & loan risk", "Diabetes & medical risk", "Default strong baseline for messy CSVs"],
+        whenToUse: ["Messy tabular CSVs with non-linear interactions", "Zero feature scaling required", "Need feature_importances_ quickly"],
+        whenNotToUse: ["Extrapolating beyond training min/max", "Tiny embedded microcontrollers (high RAM)"],
+        code: `from sklearn.ensemble import RandomForestClassifier\nmodel = RandomForestClassifier(n_estimators=200, class_weight="balanced").fit(X_train, y_train)`,
+        repo: "Day 025 · Credit Risk",
+        repoUrl: "https://github.com/techblueprint-lab/ml-blueprints/tree/main/day-025-credit-risk-random-forest",
+        matrix: { explain: "Medium", scale: "No", nonlinear: "Yes", outlier: "Low", spot: "Robust tabular baseline" }
+      },
+      {
+        id: "gb", name: "Gradient Boosting", category: "Ensemble", badge: "Ensemble · Boosting",
+        tagline: "Builds shallow trees sequentially where each tree fixes prior residual errors.",
+        howItWorks: "Computes residual errors (y - y_hat) and trains the next shallow tree to predict those errors, adding a fraction (learning_rate) at each step. Top accuracy on structured tables.",
+        formula: "F_m(x) = F_{m-1}(x) + lr * Tree_m(residuals)",
+        params: "n_estimators=150, learning_rate=0.08, max_depth=3",
+        useCases: ["Building energy kWh (U-shaped HVAC curve)", "Telco customer churn", "Kaggle tabular pricing & risk"],
+        whenToUse: ["Maximum accuracy on structured tabular data (1k–500k rows)", "Complex non-linear interactions", "When you can tune learning_rate & depth"],
+        whenNotToUse: ["Very small noisy datasets (<300 rows)", "Raw images, audio, or long unstructured text"],
+        code: `from sklearn.ensemble import GradientBoostingRegressor\nmodel = GradientBoostingRegressor(n_estimators=150, learning_rate=0.08, max_depth=3).fit(X_train, y_train)`,
+        repo: "Day 029 · Building Energy Predictor",
+        repoUrl: "https://github.com/techblueprint-lab/ml-blueprints/tree/main/day-029-energy-consumption-gradient-boosting",
+        matrix: { explain: "Medium", scale: "No", nonlinear: "Yes", outlier: "Low-Med", spot: "Max tabular accuracy" }
+      },
+      {
+        id: "knn", name: "K-Nearest Neighbors (KNN)", category: "Classification", badge: "Supervised · Instance-Based",
+        tagline: "Predicts by letting the K closest data points in feature space vote.",
+        howItWorks: "Zero math during fit(). At predict(), computes Euclidean distance to all training points and takes a majority vote or mean of the K nearest neighbors.",
+        formula: "d(p, q) = sqrt(sum((p_i - q_i)^2))",
+        params: "n_neighbors=5, weights='distance'",
+        useCases: ["Comparable home lookup", "Small pattern recognition", "Missing value imputation"],
+        whenToUse: ["Small datasets (<20k rows) with few features", "Irregular local shapes", "Always pair with StandardScaler"],
+        whenNotToUse: ["Large datasets (slow inference)", "High dimensions (30+ features cause Curse of Dimensionality)"],
+        code: `pipe = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5))\npipe.fit(X_train, y_train)`,
+        repo: "Benchmark Comparison",
+        repoUrl: "https://github.com/techblueprint-lab/ml-blueprints",
+        matrix: { explain: "Medium", scale: "Yes (Critical)", nonlinear: "Yes", outlier: "High (small K)", spot: "Small low-dim local patterns" }
+      },
+      {
+        id: "svm", name: "Support Vector Machine (SVM)", category: "Classification", badge: "Supervised · Margin",
+        tagline: "Finds the widest possible street (margin) separating two classes.",
+        howItWorks: "Maximizes distance between the decision boundary and closest edge points (Support Vectors). RBF kernel projects data into higher dimensions to separate curves.",
+        formula: "max (2 / ||w||)  subject to  y_i(w*x_i + b) >= 1",
+        params: "C=1.0, kernel='rbf', class_weight='balanced'",
+        useCases: ["High-dimensional text categorization", "Bioinformatics / gene classification", "Medium crisp boundary tasks"],
+        whenToUse: ["Wide datasets (many features, fewer rows)", "Crisp or curved boundaries on <30k rows", "Always scale with StandardScaler"],
+        whenNotToUse: ["Large datasets (>50k rows — slow training)", "Need fast calibrated probabilities out-of-box"],
+        code: `pipe = make_pipeline(StandardScaler(), SVC(kernel="rbf", C=1.0, class_weight="balanced"))\npipe.fit(X_train, y_train)`,
+        repo: "Benchmark Comparison",
+        repoUrl: "https://github.com/techblueprint-lab/ml-blueprints",
+        matrix: { explain: "Low", scale: "Yes (Critical)", nonlinear: "Yes (RBF)", outlier: "Low (support vecs)", spot: "High-dim medium data" }
+      },
+      {
+        id: "nb", name: "Naive Bayes", category: "NLP", badge: "Supervised · Probabilistic",
+        tagline: "Applies Bayes' Theorem assuming independent features — blazingly fast.",
+        howItWorks: "Counts how often each word appears per class, then multiplies conditional probabilities. Trains in milliseconds with zero iterative optimization.",
+        formula: "P(y|X) proportional to P(y) * prod(P(x_i | y))",
+        params: "alpha=1.0 (Laplace smoothing)",
+        useCases: ["Email & SMS spam filtering", "Real-time news topic tagging", "Fast NLP baseline"],
+        whenToUse: ["Text classification with thousands of words", "Tiny training time / streaming updates", "NLP baseline benchmark"],
+        whenNotToUse: ["Calibrated probabilities are critical", "Strong feature interactions dominate"],
+        code: `from sklearn.naive_bayes import MultinomialNB\nmodel = MultinomialNB(alpha=1.0).fit(X_tfidf_train, y_train)`,
+        repo: "Related: Day 007 · NLP Spam",
+        repoUrl: "https://github.com/techblueprint-lab/ml-blueprints/tree/main/day-007-nlp-spam-detector",
+        matrix: { explain: "High", scale: "No", nonlinear: "No", outlier: "Low", spot: "Ultra-fast text classification" }
+      },
+      {
+        id: "tfidf", name: "TF-IDF + Cosine Similarity", category: "NLP", badge: "NLP · Vector Space",
+        tagline: "Turns text into weighted word vectors and measures the angle between them.",
+        howItWorks: "TF-IDF up-weights words frequent in one doc yet rare across all docs. Cosine Similarity measures vector angle alignment (0 to 1) ignoring doc length.",
+        formula: "cos(A, B) = (A · B) / (||A|| * ||B||)",
+        params: "stop_words='english', ngram_range=(1, 2)",
+        useCases: ["Content-based movie & product recommenders", "Spam SMS detection", "Duplicate ticket & FAQ search"],
+        whenToUse: ["Fast, transparent text search & recommenders", "Cold-start metadata matching", "No GPU embeddings needed"],
+        whenNotToUse: ["Deep semantic synonyms/sarcasm (use Transformers)"],
+        code: `M = TfidfVectorizer(stop_words="english").fit_transform(docs)\nsim = cosine_similarity(M[0], M)`,
+        repo: "Day 011 · Movie Recommender",
+        repoUrl: "https://github.com/techblueprint-lab/ml-blueprints/tree/main/day-011-movie-recommender-cosine-similarity",
+        matrix: { explain: "High", scale: "Built-in (L2)", nonlinear: "No", outlier: "Low", spot: "Text similarity & recommenders" }
+      },
+      {
+        id: "kmeans", name: "K-Means Clustering", category: "Unsupervised", badge: "Unsupervised · Centroids",
+        tagline: "Discovers K natural customer or data groups without any labels.",
+        howItWorks: "Places K centroids, assigns each point to its nearest centroid, moves centroids to cluster means, and repeats until convergence. Pick K with Elbow + Silhouette.",
+        formula: "min sum_{k=1..K} sum_{x in C_k} ||x - mu_k||^2",
+        params: "n_clusters=4, n_init='auto'",
+        useCases: ["Customer segmentation (VIPs, dormant)", "IoT sensor operating modes", "Color quantization"],
+        whenToUse: ["Zero target labels and want hidden segments", "Roughly round clusters on scaled features", "Actionable marketing personas"],
+        whenNotToUse: ["Crescent/ring cluster shapes (use DBSCAN)", "Unscaled features (big units dominate!)"],
+        code: `X_sc = StandardScaler().fit_transform(X)\nlabels = KMeans(n_clusters=4, n_init="auto").fit_predict(X_sc)`,
+        repo: "Day 005 · Customer Segmentation",
+        repoUrl: "https://github.com/techblueprint-lab/ml-blueprints/tree/main/day-005-kmeans-customer-segmentation",
+        matrix: { explain: "High", scale: "Yes (Critical)", nonlinear: "No", outlier: "High", spot: "Unlabeled customer groups" }
+      },
+      {
+        id: "dbscan", name: "DBSCAN Clustering", category: "Unsupervised", badge: "Unsupervised · Density",
+        tagline: "Groups densely packed points into arbitrary shapes & flags outliers automatically.",
+        howItWorks: "Expands clusters from dense neighborhoods (at least min_samples points within radius eps). Unlike K-Means, you don't pick K and stray points are labeled -1 (noise).",
+        formula: "Core point if |N_eps(p)| >= min_samples",
+        params: "eps=0.5, min_samples=5",
+        useCases: ["Geospatial hotspot detection", "Crescent/ring-shaped clusters", "Clustering with built-in noise rejection"],
+        whenToUse: ["Unknown number of clusters (K)", "Non-spherical weird cluster shapes", "Noisy data where outliers shouldn't corrupt centroids"],
+        whenNotToUse: ["Clusters with wildly varying densities", "Unscaled features or very high dimensions"],
+        code: `from sklearn.cluster import DBSCAN\nX_sc = StandardScaler().fit_transform(X)\nlabels = DBSCAN(eps=0.5, min_samples=5).fit_predict(X_sc)  # -1 = noise`,
+        repo: "Unsupervised Pattern",
+        repoUrl: "https://github.com/techblueprint-lab/ml-blueprints",
+        matrix: { explain: "Medium", scale: "Yes (Critical)", nonlinear: "Yes", outlier: "Built-in (-1)", spot: "Arbitrary-shape clusters" }
+      },
+      {
+        id: "iforest", name: "Isolation Forest", category: "Unsupervised", badge: "Unsupervised · Anomaly",
+        tagline: "Spots rare anomalies because weird points take fewer random cuts to isolate.",
+        howItWorks: "Makes random splits across features. Normal points sit in dense crowds and take many splits; lone anomalies get isolated in 2–3 cuts near the root.",
+        formula: "Score ~ 2^(-E(path_len) / c(n))",
+        params: "contamination=0.03, n_estimators=150",
+        useCases: ["Server CPU/latency spikes", "Unlabeled transaction fraud", "Factory sensor predictive maintenance"],
+        whenToUse: ["Anomalies are rare (<5%) with zero labels", "High-dimensional numeric telemetry", "Fast outlier scoring"],
+        whenNotToUse: ["You already have labeled fraud examples (use Supervised models!)"],
+        code: `from sklearn.ensemble import IsolationForest\nflags = IsolationForest(contamination=0.03).fit_predict(X)  # -1 = anomaly`,
+        repo: "Day 009 · Anomaly Detection",
+        repoUrl: "https://github.com/techblueprint-lab/ml-blueprints/tree/main/day-009-anomaly-detection-isolation-forest",
+        matrix: { explain: "Medium", scale: "No", nonlinear: "Yes", outlier: "Designed for them", spot: "Unlabeled outlier detection" }
+      },
+      {
+        id: "pca", name: "PCA (Dimensionality Reduction)", category: "Neural", badge: "Unsupervised · Compression",
+        tagline: "Compresses 100+ correlated columns into a few uncorrelated components.",
+        howItWorks: "Finds orthogonal axes (Principal Components) that capture the maximum variance in the data, projecting high-dimensional tables into 2D/3D or faster compact features.",
+        formula: "Z = X_scaled * W_k  (Top k eigenvectors of covariance)",
+        params: "n_components=0.95 (keep 95% variance) or 2 (2D plot)",
+        useCases: ["Visualizing 50-column datasets in 2D", "Speeding up KNN / SVM by removing redundant dimensions", "Sensor noise compression"],
+        whenToUse: ["Many correlated numeric columns", "Need 2D/3D cluster visualization", "Always scale with StandardScaler first!"],
+        whenNotToUse: ["When you need original column names for explainability"],
+        code: `from sklearn.decomposition import PCA\npipe = make_pipeline(StandardScaler(), PCA(n_components=0.95))\nX_reduced = pipe.fit_transform(X)`,
+        repo: "Dimensionality Pattern",
+        repoUrl: "https://github.com/techblueprint-lab/ml-blueprints",
+        matrix: { explain: "Low", scale: "Yes (Critical)", nonlinear: "No", outlier: "High", spot: "Compression & 2D plots" }
+      },
+      {
+        id: "mlp", name: "Neural Network (MLP)", category: "Neural", badge: "Deep Learning · Tabular/Unstructured",
+        tagline: "Stacks layers of weighted neurons + ReLU activations learned via backpropagation.",
+        howItWorks: "Passes inputs through hidden layers (z = W·x + b, a = ReLU(z)), computes loss, and updates weights via backpropagation + Adam optimizer. Scales to massive/unstructured data.",
+        formula: "h = ReLU(W1*x + b1) -> y_hat = Output(W2*h + b2)",
+        params: "hidden_layer_sizes=(128, 64), alpha=0.001, early_stopping=True",
+        useCases: ["Massive datasets (>100k rows)", "Images (CNN), Text/Audio (Transformers) via PyTorch", "Multi-output non-linear mappings"],
+        whenToUse: ["Unstructured data (images, audio, text) or huge datasets", "Always scale inputs with StandardScaler", "Use PyTorch/TensorFlow for GPU workloads"],
+        whenNotToUse: ["Small/medium tabular CSVs (<50k rows) — Gradient Boosting / RF usually beat MLPs faster!"],
+        code: `from sklearn.neural_network import MLPClassifier\npipe = make_pipeline(StandardScaler(), MLPClassifier(hidden_layer_sizes=(64, 32), early_stopping=True))\npipe.fit(X_train, y_train)`,
+        repo: "Deep Learning Bridge",
+        repoUrl: "https://github.com/techblueprint-lab/ml-blueprints",
+        matrix: { explain: "Low", scale: "Yes (Critical)", nonlinear: "Yes", outlier: "Medium", spot: "Massive & unstructured data" }
+      }
+    ];
+
+    let activeCat = "All";
+    let selectedId = "linear";
+    let currentViz = "linear";
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const isLight = root.getAttribute("data-theme") === "light";
+      root.setAttribute("data-theme", isLight ? "dark" : "light");
+      document.getElementById("theme-btn").textContent = isLight ? "Light Mode" : "Dark Mode";
+      drawViz();
+    }
+
+    function setTab(tab) {
+      ["explorer", "wizard", "framework", "matrix", "visual"].forEach(t => {
+        document.getElementById("view-" + t).classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById("tab-" + t);
+        if (t === tab) {
+          btn.style.background = "var(--primary)";
+          btn.style.color = "var(--primary-fg)";
+          btn.style.borderColor = "var(--primary)";
+        } else {
+          btn.style.background = "var(--card)";
+          btn.style.color = "var(--fg)";
+          btn.style.borderColor = "var(--border)";
+        }
+      });
+      if (tab === "visual") drawViz();
+    }
+
+    function filterCat(cat) {
+      activeCat = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => {
+        const isOn = b.dataset.cat === cat;
+        b.style.background = isOn ? "var(--primary)" : "var(--secondary)";
+        b.style.color = isOn ? "var(--primary-fg)" : "var(--secondary-fg)";
+      });
+      renderModels();
+    }
+
+    function copyCode(id) {
+      const m = MODELS.find(x => x.id === id);
+      navigator.clipboard?.writeText(m.code);
+      const btn = document.getElementById("copy-btn");
+      if (btn) { btn.textContent = "Copied!"; setTimeout(() => btn.textContent = "Copy Code", 1400); }
+    }
+
+    function renderModels() {
+      const q = document.getElementById("search-box").value.toLowerCase().trim();
+      const filtered = MODELS.filter(m => {
+        const catOk = activeCat === "All" || m.category === activeCat;
+        const txt = (m.name + " " + m.tagline + " " + m.useCases.join(" ") + " " + m.howItWorks).toLowerCase();
+        return catOk && (!q || txt.includes(q));
+      });
+      const list = document.getElementById("model-list");
+      if (!filtered.length) {
+        list.innerHTML = `<div style="background:var(--card);border-color:var(--border);color:var(--muted);" class="p-4 text-xs border rounded-xl">No models match "${q}".</div>`;
+        return;
+      }
+      if (!filtered.some(m => m.id === selectedId)) selectedId = filtered[0].id;
+
+      list.innerHTML = filtered.map(m => {
+        const active = m.id === selectedId;
+        return `
+          <button onclick="selectModel('${m.id}')" style="background:var(--card);border-color:${active ? "var(--primary)" : "var(--border)"};color:var(--fg);" class="w-full text-left p-3.5 rounded-xl border transition cursor-pointer ${active ? "ring-1 ring-[var(--primary)]" : ""}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-sm">${m.name}</span>
+              <span style="background:var(--secondary);color:var(--secondary-fg);" class="text-xs px-2 py-0.5 rounded">${m.category}</span>
+            </div>
+            <p style="color:var(--muted);" class="text-xs mt-1">${m.tagline}</p>
+          </button>
+        `;
+      }).join("");
+      renderDetail();
+    }
+
+    function selectModel(id) { selectedId = id; renderModels(); }
+
+    function renderDetail() {
+      const m = MODELS.find(x => x.id === selectedId) || MODELS[0];
+      document.getElementById("model-detail").innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b pb-4" style="border-color:var(--border);">
+          <div>
+            <span class="text-xs font-mono" style="color:var(--muted);">${m.badge}</span>
+            <h2 class="text-xl font-bold mt-0.5">${m.name}</h2>
+            <p class="text-sm mt-1" style="color:var(--muted);">${m.tagline}</p>
+          </div>
+          <a href="${m.repoUrl}" target="_blank" style="background:var(--secondary);color:var(--link);border-color:var(--border);" class="text-xs font-medium px-3 py-1.5 rounded-lg border no-underline">
+            ${m.repo} ↗
+          </a>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="text-xs font-semibold uppercase tracking-wider" style="color:var(--muted);">How It Works</h3>
+          <p class="text-sm leading-relaxed">${m.howItWorks}</p>
+          <div style="background:var(--bg);border-color:var(--border);" class="px-3 py-2 rounded-lg border font-mono text-xs">${m.formula}</div>
+          <div class="text-xs" style="color:var(--muted);"><strong>Key Hyperparameters:</strong> <code>${m.params}</code></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div style="background:var(--bg);border-color:var(--border);" class="border rounded-xl p-4 space-y-2">
+            <h4 class="text-xs font-semibold uppercase tracking-wider" style="color:var(--success);">When &amp; Where to Use</h4>
+            <ul class="text-xs space-y-1.5 list-disc pl-4">${m.whenToUse.map(x => `<li>${x}</li>`).join("")}</ul>
+          </div>
+          <div style="background:var(--bg);border-color:var(--border);" class="border rounded-xl p-4 space-y-2">
+            <h4 class="text-xs font-semibold uppercase tracking-wider" style="color:var(--warning);">When NOT to Use</h4>
+            <ul class="text-xs space-y-1.5 list-disc pl-4">${m.whenNotToUse.map(x => `<li>${x}</li>`).join("")}</ul>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="text-xs font-semibold uppercase tracking-wider" style="color:var(--muted);">Real-World Use Cases</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            ${m.useCases.map(u => `<div style="background:var(--bg);border-color:var(--border);" class="text-xs p-3 rounded-lg border">${u}</div>`).join("")}
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-semibold uppercase tracking-wider" style="color:var(--muted);">Scikit-Learn Pattern</h3>
+            <button id="copy-btn" onclick="copyCode('${m.id}')" style="background:var(--secondary);color:var(--secondary-fg);border-color:var(--border);" class="text-xs px-2.5 py-1 rounded border cursor-pointer">Copy Code</button>
+          </div>
+          <pre style="background:var(--code-bg);color:var(--code-fg);" class="p-3.5 rounded-xl font-mono text-xs overflow-x-auto">${m.code}</pre>
+        </div>
+      `;
+    }
+
+    function runWizard() {
+      const task = document.getElementById("wiz-task").value;
+      const prio = document.getElementById("wiz-priority").value;
+      const data = document.getElementById("wiz-data").value;
+
+      let pick = "rf", why = "", alt = "";
+      if (task === "reduce") {
+        pick = "pca";
+        why = "PCA compresses 50–100+ correlated numeric columns into compact uncorrelated components (always scale first!).";
+        alt = "Use Lasso (L1) if you want to keep original feature names.";
+      } else if (task === "cluster") {
+        pick = data === "nonlinear" ? "dbscan" : "kmeans";
+        why = data === "nonlinear"
+          ? "DBSCAN discovers arbitrary crescent/ring shapes and automatically flags stray noise (-1) without picking K."
+          : "K-Means groups unlabeled scaled data into K clear segments using Elbow + Silhouette.";
+        alt = data === "nonlinear" ? "K-Means for spherical customer segments." : "DBSCAN if clusters have irregular shapes.";
+      } else if (task === "anomaly") {
+        pick = "iforest";
+        why = "Isolation Forest isolates rare outliers in 2–3 random tree splits without needing labeled anomalies.";
+        alt = "If you have labeled fraud, use Balanced Logistic Regression or Random Forest.";
+      } else if (task === "recommend") {
+        pick = "tfidf";
+        why = "TF-IDF + Cosine Similarity turns metadata, genres, or descriptions into weighted vectors and ranks closest matches instantly.";
+        alt = "Combine with SVD Collaborative Filtering for user ratings.";
+      } else if (data === "massive") {
+        pick = "mlp";
+        why = "Neural Networks (MLP / PyTorch) shine when datasets exceed 100k+ rows or involve images, audio, or deep text.";
+        alt = "LightGBM / HistGradientBoosting for massive structured tables.";
+      } else if (task === "number") {
+        if (data === "highdim") { pick = "ridge"; why = "Ridge (L2) prevents correlated numeric features from blowing up weights."; alt = "Lasso (L1) to zero out useless features."; }
+        else if (prio === "explain") { pick = "linear"; why = "Linear Regression gives exact per-unit dollar/score weights."; alt = "Shallow Decision Tree Regressor for curved rules."; }
+        else { pick = "gb"; why = "Gradient Boosting Regressor captures non-linear curves and fixes residual errors sequentially."; alt = "Random Forest Regressor."; }
+      } else {
+        if (data === "text" || prio === "speed") { pick = task === "multi" ? "nb" : "tfidf"; why = "TF-IDF + Multinomial Naive Bayes handles thousands of word features in milliseconds."; alt = "LogisticRegression(max_iter=1000)."; }
+        else if (prio === "explain" || prio === "imbalanced") { pick = "logistic"; why = "Balanced Logistic Regression handles rare positives cleanly, outputs calibrated probabilities, and explains drivers."; alt = "Balanced Random Forest."; }
+        else if (data === "nonlinear" || prio === "accuracy") { pick = "gb"; why = "Gradient Boosting builds sequential error-correcting trees for top tabular accuracy."; alt = "Random Forest for faster tuning."; }
+        else { pick = "rf"; why = "Random Forest averages 200 trees, needs zero scaling, and gives strong out-of-the-box accuracy."; alt = "Gradient Boosting."; }
+      }
+
+      const m = MODELS.find(x => x.id === pick);
+      document.getElementById("wiz-result").innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-mono uppercase font-semibold" style="color:var(--success);">Recommended Model</span>
+            <h3 class="text-lg font-bold">${m.name}</h3>
+          </div>
+          <button onclick="selectedId='${m.id}'; setTab('explorer'); renderModels();" style="background:var(--primary);color:var(--primary-fg);" class="px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer">
+            Open Full Tutorial →
+          </button>
+        </div>
+        <p class="text-sm">${why}</p>
+        <p class="text-xs" style="color:var(--muted);"><strong>Backup / Alternative:</strong> ${alt}</p>
+        <pre style="background:var(--code-bg);color:var(--code-fg);" class="p-3 rounded-lg font-mono text-xs overflow-x-auto">${m.code}</pre>
+      `;
+    }
+
+    function renderMatrix() {
+      document.getElementById("matrix-body").innerHTML = MODELS.map(m => `
+        <tr class="cursor-pointer hover:opacity-80" onclick="selectedId='${m.id}'; setTab('explorer'); renderModels();">
+          <td class="py-2.5 px-3 font-semibold" style="color:var(--link);">${m.name}</td>
+          <td class="py-2.5 px-3">${m.category}</td>
+          <td class="py-2.5 px-3">${m.matrix.explain}</td>
+          <td class="py-2.5 px-3">${m.matrix.scale}</td>
+          <td class="py-2.5 px-3">${m.matrix.nonlinear}</td>
+          <td class="py-2.5 px-3">${m.matrix.outlier}</td>
+          <td class="py-2.5 px-3" style="color:var(--muted);">${m.matrix.spot}</td>
+        </tr>
+      `).join("");
+    }
+
+    function setViz(v) {
+      currentViz = v;
+      document.getElementById("knn-controls").classList.toggle("hidden", v !== "knn");
+      document.querySelectorAll(".viz-btn").forEach(b => {
+        const on = b.id === "viz-" + v;
+        b.style.background = on ? "var(--primary)" : "var(--secondary)";
+        b.style.color = on ? "var(--primary-fg)" : "var(--secondary-fg)";
+      });
+      drawViz();
+    }
+
+    function drawViz() {
+      const canvas = document.getElementById("viz-canvas");
+      const ctx = canvas.getContext("2d");
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const fg = isDark ? "#f1f5f9" : "#0f172a";
+      const muted = isDark ? "#64748b" : "#94a3b8";
+      const c1 = "#3b82f6", c2 = "#10b981", c3 = "#f59e0b", c4 = "#ef4444";
+
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.textAlign = "left";
+      ctx.strokeStyle = muted; ctx.globalAlpha = 0.18;
+      for (let x = 40; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 40; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      ctx.globalAlpha = 1;
+
+      const ptsA = [[110,250],[150,220],[180,260],[130,190],[210,235],[240,275],[165,285],[225,195]];
+      const ptsB = [[390,90],[430,120],[470,80],[510,130],[450,150],[540,95],[410,160],[490,65]];
+
+      ctx.lineWidth = 3;
+      if (currentViz === "linear") {
+        ctx.strokeStyle = c3;
+        ctx.beginPath(); ctx.moveTo(160, 320); ctx.lineTo(460, 20); ctx.stroke();
+        document.getElementById("viz-caption").innerHTML = `<h3 class="font-bold text-sm">Linear / Logistic Boundary</h3><p>Draws a single straight line separating Class A and Class B.</p>`;
+      } else if (currentViz === "tree") {
+        ctx.strokeStyle = c3;
+        ctx.beginPath(); ctx.moveTo(310, 10); ctx.lineTo(310, 185); ctx.lineTo(620, 185); ctx.stroke();
+        document.getElementById("viz-caption").innerHTML = `<h3 class="font-bold text-sm">Decision Tree</h3><p>Cuts space using axis-aligned boxes (no feature scaling needed).</p>`;
+      } else if (currentViz === "knn") {
+        const k = parseInt(document.getElementById("k-slider").value || "5", 10);
+        const r = 35 + k * 14;
+        ctx.strokeStyle = c3; ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.arc(285, 185, r, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = fg; ctx.font = "12px monospace"; ctx.fillText(`Query ? (K=${k})`, 240, 170);
+        ctx.fillStyle = c3; ctx.beginPath(); ctx.arc(285, 185, 6, 0, Math.PI * 2); ctx.fill();
+        document.getElementById("viz-caption").innerHTML = `<h3 class="font-bold text-sm">K-Nearest Neighbors (K=${k})</h3><p>Small K (${k <= 3 ? "noisy/wiggly" : "smooth"}) — the ${k} closest scaled neighbors vote on the query point.</p>`;
+      } else if (currentViz === "kmeans") {
+        ctx.strokeStyle = c1; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(175, 238, 95, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = c2; ctx.beginPath(); ctx.arc(460, 112, 105, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = c3; ctx.fillRect(169, 232, 12, 12); ctx.fillRect(454, 106, 12, 12);
+        document.getElementById("viz-caption").innerHTML = `<h3 class="font-bold text-sm">K-Means Clustering</h3><p>Places K centroids at the center of spherical clusters.</p>`;
+      } else if (currentViz === "dbscan") {
+        ctx.strokeStyle = c1; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(250, 210, 100, Math.PI, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = c2; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(360, 190, 95, 0, Math.PI); ctx.stroke();
+        ctx.fillStyle = c4; ctx.beginPath(); ctx.arc(560, 60, 9, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = c4; ctx.font = "12px monospace"; ctx.fillText("Noise (-1)", 505, 85);
+        document.getElementById("viz-caption").innerHTML = `<h3 class="font-bold text-sm">DBSCAN Density Clustering</h3><p>Follows crescent/ring shapes effortlessly and marks stray points as Noise (-1).</p>`;
+        return;
+      }
+
+      ptsA.forEach(([x, y]) => { ctx.fillStyle = c1; ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill(); });
+      ptsB.forEach(([x, y]) => { ctx.fillStyle = c2; ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill(); });
+    }
+
+    setTab("explorer");
+    filterCat("All");
+    runWizard();
+    renderMatrix();
+  </script>
+</body>
+</html>
